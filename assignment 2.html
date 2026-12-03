@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f4f4;
+      color: #222222;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: #004bb5;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 10px 16px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 12px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 36px 20px 44px;
+      text-align: center;
+      border-bottom: 1px solid #999999;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #222222;
+    }
+
+    #about {
+      padding-top: 12px;
+    }
+
+    .avatar-wrapper {
+      width: 280px;
+      height: 280px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #c2d9fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrapper svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    #about p {
+      font-size: 13px;
+      color: #333333;
+    }
+
+    .skills-table {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .skills-table th,
+    .skills-table td {
+      border: 1px solid #004bb5;
+      padding: 8px 12px;
+      width: 50%;
+      text-align: center;
+    }
+
+    .skills-table th {
+      background-color: #004bb5;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .skills-table td {
+      background-color: #f4f4f4;
+      color: #333333;
+    }
+
+    .projects-container {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .project-card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 26px 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .project-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #222222;
+    }
+
+    .project-card p {
+      font-size: 13px;
+      color: #444444;
+    }
+
+    .contact-table {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .contact-table td {
+      border: 1px solid #004bb5;
+      padding: 8px 12px;
+      background-color: #f4f4f4;
+    }
+
+    .contact-table td:first-child {
+      width: 30%;
+      text-align: center;
+      color: #333333;
+    }
+
+    .contact-table td:last-child {
+      width: 70%;
+      text-align: center;
+    }
+
+    .contact-table input,
+    .contact-table textarea {
+      width: 78%;
+      padding: 5px 8px;
+      border: 1px solid #767676;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 12px;
+      background-color: #ffffff;
+    }
+
+    .contact-table textarea {
+      height: 38px;
+      resize: vertical;
+    }
+
+    .contact-table tr:last-child td {
+      padding: 10px;
+    }
+
+    .submit-btn {
+      background-color: #004bb5;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 0;
+      width: 190px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #003a8c;
+    }
+
+    /* Footer Bar & Back to Top Button */
+    footer {
+      background-color: #004bb5;
+      height: 12px;
+      width: 100%;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 22px;
+      right: 26px;
+      background-color: #004bb5;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 26px;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .back-to-top:hover {
+      background-color: #003a8c;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <h1>My Portfolio</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="avatar-wrapper">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="circleClip">
+            <circle cx="100" cy="100" r="100" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#circleClip)">
+          <circle cx="100" cy="100" r="100" fill="#c2d9fc" />
+          <path d="M100 0 A100 100 0 0 1 100 200 Z" fill="#b4d0fa" opacity="0.5" />
+
+          <path d="M28 182 C28 152, 60 142, 100 142 C140 142, 172 152, 172 182 L172 205 L28 205 Z" fill="#46769b" />
+          <path d="M100 142 C140 142, 172 152, 172 182 L172 205 L100 205 Z" fill="#3b6687" />
+
+          <polygon points="78,142 122,142 100,198" fill="#ffffff" />
+
+          <polygon points="78,142 64,162 82,172 74,178 100,200 84,155" fill="#355c7a" />
+          <polygon points="122,142 136,162 118,172 126,178 100,200 116,155" fill="#2c4d66" />
+
+          <polygon points="94,154 106,154 103,163 97,163" fill="#e07070" />
+          <polygon points="97,163 103,163 108,192 100,200 92,192" fill="#e07070" />
+
+          <rect x="86" y="114" width="28" height="32" rx="6" fill="#ffd1c1" />
+          <path d="M86 118 Q100 128 114 118 L114 130 Q100 136 86 130 Z" fill="#f3bca9" />
+
+          <polygon points="86,134 100,152 80,154" fill="#f0f4f8" />
+          <polygon points="114,134 100,152 120,154" fill="#e1e8f0" />
+
+          <rect x="61" y="74" width="12" height="20" rx="6" fill="#ffd1c1" />
+          <rect x="127" y="74" width="12" height="20" rx="6" fill="#f7c2b0" />
+
+          <path d="M66 56 C66 36, 134 36, 134 56 L134 86 C134 108, 118 122, 100 122 C82 122, 66 108, 66 86 Z" fill="#ffd1c1" />
+          <path d="M100 38 C118 38, 134 44, 134 56 L134 86 C134 108, 118 122, 100 122 Z" fill="#f9c5b4" />
+
+          <path d="M62 72 L62 52 C62 34, 76 28, 96 28 L112 28 C122 28, 126 34, 126 40 C134 40, 138 46, 138 56 L138 72 L131 72 L131 62 C131 56, 126 54, 120 54 L80 54 C74 54, 69 56, 69 62 L69 72 Z" fill="#2e506b" />
+          <path d="M100 28 L112 28 C122 28, 126 34, 126 40 C134 40, 138 46, 138 56 L138 72 L131 72 L131 62 C131 56, 126 54, 120 54 L100 54 Z" fill="#233e54" />
+        </g>
+      </svg>
+    </div>
+    <p>Hello! My name is John Doe. I am learning web development and this is my first portfolio website.</p>
+  </section>
+
+  <section id="skills">
+    <h2>My Skills</h2>
+    <table class="skills-table">
+      <thead>
+        <tr>
+          <th>Skill</th>
+          <th>Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>HTML</td>
+          <td>Beginner</td>
+        </tr>
+        <tr>
+          <td>CSS</td>
+          <td>Beginner</td>
+        </tr>
+        <tr>
+          <td>JavaScript</td>
+          <td>Learning</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects-container">
+      <div class="project-card">
+        <h3>Project 1</h3>
+        <p>A simple HTML &amp; CSS webpage.</p>
+      </div>
+      <div class="project-card">
+        <h3>Project 2</h3>
+        <p>Another awesome mini project.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form action="#" method="post">
+      <table class="contact-table">
+        <tr>
+          <td><label for="name">Name:</label></td>
+          <td><input type="text" id="name" name="name" placeholder="Enter your name" /></td>
+        </tr>
+        <tr>
+          <td><label for="email">Email:</label></td>
+          <td><input type="email" id="email" name="email" placeholder="Enter your email" /></td>
+        </tr>
+        <tr>
+          <td><label for="message">Message:</label></td>
+          <td><textarea id="message" name="message" placeholder="Write your message"></textarea></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <button type="submit" class="submit-btn">Send</button>
+          </td>
+        </tr>
+      </table>
+    </form>
+  </section>
+
+  <a href="#top" class="back-to-top">&uarr; Back to Top</a>
+
+  <footer></footer>
+
+</body>
+</html>
